@@ -216,7 +216,7 @@ In the above example, the workflow log is defined to be named /lfs0/projects/wrf
 
 ## The `<cyclestr>` tag
 
-It is often necessary to refer to the various components of the current cycle time when defining various aspects of the workflow. For example, when defining the name of the workflow log as in the previous example above, we need to specify the year, month, day, and hour of the cycle. Since the cycle is a dynamic quantity, we can't just put the value in there, we need a special tag to represent it. The cyclestr tag accomplishes this. The <cyclestr> tag uses flags to represent the various time components of the current cycle:
+It is often necessary to refer to the various components of the current cycle time when defining various aspects of the workflow. For example, when defining the name of the workflow log as in the previous example above, we need to specify the year, month, day, and hour of the cycle. Since the cycle is a dynamic quantity, we can't just put the value in there, we need a special tag to represent it. The cyclestr tag accomplishes this. The `<cyclestr>` tag uses flags to represent the various time components of the current cycle:
 
        @a The abbreviated weekday name ("Sun")
        @A The full weekday name ("Sunday")
@@ -250,7 +250,7 @@ One very nice feature is that other text can appear within a `<cyclestr>` tag. F
 
       <log><cyclestr>/my/path/to/the/log/file/workflowlog_@Y@m@d@H</cyclestr></log>
 
-The line above shows how the <cyclestr> tag might be used inside a <log> tag to specify the names of Rocoto log files.
+The line above shows how the `<cyclestr>` tag might be used inside a `<log>` tag to specify the names of Rocoto log files.
 
 ### The offset attribute
 
@@ -319,7 +319,7 @@ Sometimes it is necessary to define distinct sets of cycles because some tasks s
 
 ## The `<task>` tag
 
-The `<task>` tag is the bread and butter of the workflow. It defines the computations that you want to run. The example below shows the basic form of the <task> tag. The contents of the `<task>` tag have been left out for now for clarity.
+The `<task>` tag is the bread and butter of the workflow. It defines the computations that you want to run. The example below shows the basic form of the `<task>` tag. The contents of the `<task>` tag have been left out for now for clarity.
 
       <workflow realtime="T">
 
@@ -360,9 +360,9 @@ The throttle attribute is optional. If set, its value must be a positive integer
 
 HINT: The `<task>` throttle attribute should be avoided. In most situations, the various `<workflow>` throttles and/or the `<metatask>` throttle provide far better throttling control and should always be preferred. Do not use the `<task>` throttle unless the other throttling methods cannot meet the throttling requirements of the workflow
 
-## The <command> tag
+## The `<command>` tag
 
-Every `<task>` tag must contain a <command> tag. This is the command that carries out the task's work and is the command that Rocoto will submit to the batch system for execution. Command arguments are permitted.
+Every `<task>` tag must contain a `<command>` tag. This is the command that carries out the task's work and is the command that Rocoto will submit to the batch system for execution. Command arguments are permitted.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -372,7 +372,7 @@ Every `<task>` tag must contain a <command> tag. This is the command that carrie
 
 ## The <account> tag
 
-Every `<task>` tag should contain a <account> tag. However, it is optional to allow for situations where a default may be used. This defines the batch system account/project that Rocoto will use when submitting the task to the batch system for execution. This is usually not the same thing as the user's login name.
+Every `<task>` tag should contain a `<account>` tag. However, it is optional to allow for situations where a default may be used. This defines the batch system account/project that Rocoto will use when submitting the task to the batch system for execution. This is usually not the same thing as the user's login name.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -382,7 +382,7 @@ Every `<task>` tag should contain a <account> tag. However, it is optional to al
 
       </task >
 
-## The <queue> tag
+## The `<queue>` tag
 
 Every `<task>` tag should contain a `<queue>` tag. However, it is optional to allow for situations where a default may be used. This defines the batch system queue that Rocoto will submit the task to for execution. The queue name is inherently machine specific.
 
@@ -396,9 +396,9 @@ Every `<task>` tag should contain a `<queue>` tag. However, it is optional to al
 
       </task >
 
-## The <cores> tag
+## The `<cores>` tag
 
-Every `<task>` tag must contain either one `<cores>` tag or one <nodes> (see below) tag. The `<cores>` tag defines the number of cores that Rocoto will request when submitting the task for execution.
+Every `<task>` tag must contain either one `<cores>` tag or one `<nodes>` (see below) tag. The `<cores>` tag defines the number of cores that Rocoto will request when submitting the task for execution.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -412,11 +412,11 @@ Every `<task>` tag must contain either one `<cores>` tag or one <nodes> (see bel
 
       </task >
 
-## The <nodes> tag (version 1.1 and higher)
+## The `<nodes>` tag (version 1.1 and higher)
 
-Every `<task>` tag must contain either one <nodes> tag or one <cores> (see above) tag. The `<nodes>` tag defines the task geometry (a list of node counts and cores per node) that Rocoto will request when submitting the task for execution. The <cores> tag should always be preferred. The `<nodes>` tag should only be used if the task has a requirement to use less than all of the available cores on at least one of its nodes. The `<nodes>` tag is primarily intended to support OpenMP/MPI hybrid codes, MPMD codes that consist of multiple components that must not share nodes, and parallel codes that require some ranks to be on their own nodes for memory consumption reasons.
+Every `<task>` tag must contain either one `<nodes>` tag or one `<cores>` (see above) tag. The `<nodes>` tag defines the task geometry (a list of node counts and cores per node) that Rocoto will request when submitting the task for execution. The `<cores>` tag should always be preferred. The `<nodes>` tag should only be used if the task has a requirement to use less than all of the available cores on at least one of its nodes. The `<nodes>` tag is primarily intended to support OpenMP/MPI hybrid codes, MPMD codes that consist of multiple components that must not share nodes, and parallel codes that require some ranks to be on their own nodes for memory consumption reasons.
 
-The format of the contents of the `<nodes>` tag is very similar to the syntax of the Moab/Torque "-l nodes=..." option. The differences are that the "ppn" (processes per node) is always required, and there is an optional "tpp" (threads per process) that should be used for OpenMP/MPI hybrid tasks. The format of <nodes> is easiest to illustrate with examples.
+The format of the contents of the `<nodes>` tag is very similar to the syntax of the Moab/Torque "-l nodes=..." option. The differences are that the "ppn" (processes per node) is always required, and there is an optional "tpp" (threads per process) that should be used for OpenMP/MPI hybrid tasks. The format of `<nodes>` is easiest to illustrate with examples.
 
 For single threaded codes (i.e. processes do not spawn threads):
 
@@ -448,7 +448,7 @@ Finally, the following shows a simple example in context of the `<task>` tag.
 
       </task >
 
-## The <walltime> tag
+## The `<walltime>` tag
 
 Every `<task>` tag must contain a `<walltime>` tag. This defines the amount of wallclock time that Rocoto will request when submitting the task to for execution. The requested walltime is automatically reduced so as not to exceed the amount of time remaining before the task expires.
 
@@ -466,7 +466,7 @@ Every `<task>` tag must contain a `<walltime>` tag. This defines the amount of w
 
       </task >
 
-## The <memory> tag
+## The `<memory>` tag
 
 The `<memory>` tag is usually only needed for serial tasks. This defines the amount of memory that Rocoto will request when submitting the task to for execution.
 
@@ -486,9 +486,9 @@ The `<memory>` tag is usually only needed for serial tasks. This defines the amo
 
       </task >
 
-## The <jobname> tag
+## The `<jobname>` tag
 
-Every `<task>` tag should contain a <jobname> tag because it helps in visual tracking of jobs in queue status outputs. However, it is optional to allow for situations where a default may be used. This defines the name that will be assigned to the job when submitting the task for execution.
+Every `<task>` tag should contain a `<jobname>` tag because it helps in visual tracking of jobs in queue status outputs. However, it is optional to allow for situations where a default may be used. This defines the name that will be assigned to the job when submitting the task for execution.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -508,9 +508,9 @@ Every `<task>` tag should contain a <jobname> tag because it helps in visual tra
 
       </task >
 
-## The <deadline> tag
+## The `<deadline>` tag
 
-Every `<task>` tag may contain a <deadline> tag to specify a time by which the task must complete successfully. This time should be in YYYYMMDDHHMM format, which means that its contents should usually be a `<cyclestr>` tag with a positive offset. Wall clock time requests specified in <walltime> tags are automatically capped at job submission such that they will not exceed the deadline.
+Every `<task>` tag may contain a `<deadline>` tag to specify a time by which the task must complete successfully. This time should be in YYYYMMDDHHMM format, which means that its contents should usually be a `<cyclestr>` tag with a positive offset. Wall clock time requests specified in `<walltime>` tags are automatically capped at job submission such that they will not exceed the deadline.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -532,9 +532,9 @@ Every `<task>` tag may contain a <deadline> tag to specify a time by which the t
 
       </task >
 
-## The <stdout>, <stderr>, and <join> tags
+## The `<stdout>`, `<stderr>`, and `<join>` tags
 
-Every `<task>` tag should contain either both `<stdout>` and `<stderr>` tags, or a `<join>` because it helps in tracking and finding the output of your jobs. However, they are optional to allow for situations where defaults may be used. These tags define the location of the stdout and stderr output of the job that executes the task. If either or both <stdout> and `<stderr>` are used, `<join>` may not be used. If `<join>` is used, neither `<stdout>` or `<stderr>` may be used. The `<join>` tag is used when you want both stdout and stderr to go to the same place. DO NOT set the value of `<stdout>` and `<stderr>` to the same thing; use <join> to do that.
+Every `<task>` tag should contain either both `<stdout>` and `<stderr>` tags, or a `<join>` because it helps in tracking and finding the output of your jobs. However, they are optional to allow for situations where defaults may be used. These tags define the location of the stdout and stderr output of the job that executes the task. If either or both `<stdout>` and `<stderr>` are used, `<join>` may not be used. If `<join>` is used, neither `<stdout>` or `<stderr>` may be used. The `<join>` tag is used when you want both stdout and stderr to go to the same place. DO NOT set the value of `<stdout>` and `<stderr>` to the same thing; use `<join>` to do that.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -580,9 +580,9 @@ Or
 
       </task >
 
-## The <native> tag
+## The `<native>` tag
 
-This tag may be used to define raw batch system options that Rocoto will use when submitting jobs for this `<task>`. This is useful in cases where an option is required but is not (yet) implemented as a generic tag. For example, this can be used when requesting advanced reservations or partitions). Multiple instances of <native> are not allowed. If more than one native option is required, all of them must be specified within a single `<native>` tag.
+This tag may be used to define raw batch system options that Rocoto will use when submitting jobs for this `<task>`. This is useful in cases where an option is required but is not (yet) implemented as a generic tag. For example, this can be used when requesting advanced reservations or partitions). Multiple instances of `<native>` are not allowed. If more than one native option is required, all of them must be specified within a single `<native>` tag.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -606,9 +606,9 @@ This tag may be used to define raw batch system options that Rocoto will use whe
 
       </task >
 
-## The <envar> tag
+## The `<envar>` tag
 
-The <envar> tag is used inside `<task>` tags to define environment variables that must be passed to the task when it is executed. It consists of (name,value) pairs. All `<envar>` tags must contain a <name> tag. However, `<value>` tags can be absent in cases where a variable needs to be set, but does not need to be assigned a value.
+The `<envar>` tag is used inside `<task>` tags to define environment variables that must be passed to the task when it is executed. It consists of (name,value) pairs. All `<envar>` tags must contain a `<name>` tag. However, `<value>` tags can be absent in cases where a variable needs to be set, but does not need to be assigned a value.
 
       <task name="wrf" cycledefs="3hourly,6hrlyJanFeb" maxtries="3">
 
@@ -643,9 +643,9 @@ The <envar> tag is used inside `<task>` tags to define environment variables tha
 
 In the above example, the ANALYSIS_TIME and WRF_HOME environment variables will be set to the values given (note the use of the cyclestr tags and ENTITIES) and passed to the task when it executes. This is an alternative method for passing parameters to the scripts when tasks are run
 
-## The <dependency> tag
+## The `<dependency>` tag
 
-`<dependency>` tags are fundamental to every workflow. They are used inside <task> tags, and are used to describe the inter-dependencies of the tasks. It is this tag that is used to define things like "task B can't run until task A is complete", or "Task A can't run until this file shows up". Dependencies are defined as boolean expressions, which means that you have quite a lot of control over when tasks are eligible to run. There are three types of dependencies:
+`<dependency>` tags are fundamental to every workflow. They are used inside `<task>` tags, and are used to describe the inter-dependencies of the tasks. It is this tag that is used to define things like "task B can't run until task A is complete", or "Task A can't run until this file shows up". Dependencies are defined as boolean expressions, which means that you have quite a lot of control over when tasks are eligible to run. There are three types of dependencies:
 
 Task Dependencies
 Data Dependencies
@@ -658,7 +658,7 @@ These dependencies can be combined in any combination in a boolean expression to
 
        </dependency>
 
-The above example shows the basic format of the `<dependency>` tag. Inside the <dependency> tag there must be exactly one tag. The one tag inside the `<dependency>` tag must be one of the following tags:
+The above example shows the basic format of the `<dependency>` tag. Inside the `<dependency>` tag there must be exactly one tag. The one tag inside the `<dependency>` tag must be one of the following tags:
 
       <taskdep>
       <datadep>
@@ -671,7 +671,7 @@ The above example shows the basic format of the `<dependency>` tag. Inside the <
       <xor>
       <some>
 
-## The <taskdep> tag
+## The `<taskdep>` tag
 
 Task dependencies are defined inside `<dependency>` tags with the `<taskdep>` tag as in the following example:
 
@@ -712,7 +712,7 @@ For example, the following is a dependency that will be satisfied when task X is
       <taskdep state="Dead" task="X"/>
 
 
-## The <metataskdep> tag (version 1.1 and higher)
+## The `<metataskdep>` tag (version 1.1 and higher)
 
 Metatask dependencies are defined inside `<dependency>` tags with the `<metataskdep>` tag as in the following example:
 
@@ -726,7 +726,7 @@ Metatask dependencies are defined inside `<dependency>` tags with the `<metatask
 
       </task>
 
-The metatask attribute of the <metataskdep> tag must be set to the name of the metatask whose contents must complete in order for the dependency to be satisfied. The metatask attribute must refer to a task that has already been defined above in the XML document. That requirement ensures there are no circular dependencies.
+The metatask attribute of the `<metataskdep>` tag must be set to the name of the metatask whose contents must complete in order for the dependency to be satisfied. The metatask attribute must refer to a task that has already been defined above in the XML document. That requirement ensures there are no circular dependencies.
 
 ### The cycle_offset attribute
 
@@ -740,7 +740,7 @@ See description in `<taskdep>` section above. Applies to entire contents of the 
 
 The optional threshold attribute specifies the fraction of metatask contents which must complete in order for the metatask dependency to be satisfied. The fraction is a number greater than 0 and less than or equal to 1. A value of 1 means that 100% of the metatask contents must finish. A value of 0.5 means that at least 50% of the metatask contents must satisfy the dependency requirement. The default is 1. See the section on the SOME dependency operator for more information.
 
-## The <datadep> tag
+## The `<datadep>` tag
 
 Data dependencies are defined inside `<dependency>` tags with the `<datadep>` tag. The full path to the file goes between the `<datadep>` and `</datadep>` as in the following example:
 
@@ -750,11 +750,11 @@ File dependencies are satisfied when the file in question exists, has not been m
 
 ### The age attribute
 
-The age attribute of the <datadep> tag is optional. It contains the time (in dd:hh:mm:ss format) that the file must not be modified before the file is considered to be available. This is useful for preventing partially written files from erroneously triggering the submission of a task. As with the offset attributes of the `<cyclestr>` and cycle component tags, leading 0's can be left off. The default for this attribute is 0. For examples, see below.
+The age attribute of the `<datadep>` tag is optional. It contains the time (in dd:hh:mm:ss format) that the file must not be modified before the file is considered to be available. This is useful for preventing partially written files from erroneously triggering the submission of a task. As with the offset attributes of the `<cyclestr>` and cycle component tags, leading 0's can be left off. The default for this attribute is 0. For examples, see below.
 
 ### The minsize attribute
 
-The minsize attribute of the <datadep> tag is optional. It contains the minimum size for the file before it is considered to be available. This is useful for preventing partially filled files from erroneously triggering the submission of a task. The default value for this attribute is 0. The units of the minsize attribute may optionally be specified by setting the last character of the value to one of
+The minsize attribute of the `<datadep>` tag is optional. It contains the minimum size for the file before it is considered to be available. This is useful for preventing partially filled files from erroneously triggering the submission of a task. The default value for this attribute is 0. The units of the minsize attribute may optionally be specified by setting the last character of the value to one of
 
 B or b: Size in bytes
 K or k: Size in kilobytes
@@ -772,9 +772,9 @@ If no units are specified, the units are bytes.
 
 All the lines above are equivalent
 
-## The <timedep> tag
+## The `<timedep>` tag
 
-Time dependencies are defined with the <timedep> tag. The value between the start and end of the `<timedep>` tag is a time in yyyymmddhhmmss format. Time dependencies are satisfied with the wall clock time is equal to or greater than the time specified. All times are calculated in GMT.
+Time dependencies are defined with the `<timedep>` tag. The value between the start and end of the `<timedep>` tag is a time in yyyymmddhhmmss format. Time dependencies are satisfied with the wall clock time is equal to or greater than the time specified. All times are calculated in GMT.
 
       <timedep><cyclestr offset="&DEADLINE;">@Y@m@d@H@M@S</cyclestr></timedep>
 
@@ -812,15 +812,15 @@ The example below illustrates how a complex dependency can be created. The examp
         </and> 
       </dependency>
 
-## The <hangdependency> tag
+## The `<hangdependency>` tag
 
 The `<hangdependency>` tag is used to specify a condition which indicates a task has hung. This is useful for situations where a system or programming error has caused a job to hang. This tag tells Rocoto how to distinguish between a job that is running normally, and one that is hung. The `<hangdependency>` works the same way the `<dependency>` tag does. However, when a `<hangdependency>` is satisfied, the job associated with the task is killed. The task will be retried if the maximum retry count has not been exceeded. A common way to use this is to use a `<datadep>` with a relatively long age attribute on an output file with the idea of detecting when a job stops writing output.
 
-## The <metatask> tag
+## The `<metatask>` tag
 
-`<Metatask>` tags are used to define large groups of tasks that are very similar to each other. For example, it is often the case that the post-processing portion of a workflow contains many tasks which are nearly identical. In some cases, the only difference between these tasks is the name of the model output file that they process. Another example is ensembles. For an ensemble, the only difference between some tasks might be an environment variable that contains the ensemble member ID. Long lists of tasks that are nearly identical are difficult to maintain. The <metatask> tag allows one to create a template for a set of tasks. This template specifies the things that change, and the list of values for each of the items that vary. When Rocoto parses the XML, it expands the metatask, duplicating the task template for each value in the lists of items that change. This allows for a compact representation of a large number of nearly identical tasks, and facilitates maintenance of the workflow definition. A `<metatask>` tag can be used inside `<workflow>` tags or inside other `<metatask>` tags (yes, they can be nested).
+`<Metatask>` tags are used to define large groups of tasks that are very similar to each other. For example, it is often the case that the post-processing portion of a workflow contains many tasks which are nearly identical. In some cases, the only difference between these tasks is the name of the model output file that they process. Another example is ensembles. For an ensemble, the only difference between some tasks might be an environment variable that contains the ensemble member ID. Long lists of tasks that are nearly identical are difficult to maintain. The `<metatask>` tag allows one to create a template for a set of tasks. This template specifies the things that change, and the list of values for each of the items that vary. When Rocoto parses the XML, it expands the metatask, duplicating the task template for each value in the lists of items that change. This allows for a compact representation of a large number of nearly identical tasks, and facilitates maintenance of the workflow definition. A `<metatask>` tag can be used inside `<workflow>` tags or inside other `<metatask>` tags (yes, they can be nested).
 
-The best way to explain <metatask> tags is to show an example (many details have been removed for clarity):
+The best way to explain `<metatask>` tags is to show an example (many details have been removed for clarity):
 
       <workflow>
  
@@ -842,7 +842,7 @@ The best way to explain <metatask> tags is to show an example (many details have
   
       </workflow>
 
-The lines above define a `<metatask>` that contains two metatask `<var>` tags and one `<task>` tag. Every `<metatask>` must contain at least one <var> tag. The <var> tags are used to define variables that can be referenced in the rest of the `<metatask>` using the #varname# syntax. In the example above, two metatask variables, var1 and var2, are defined. Each `<var>` tag contains a list of values, separated by spaces. All the `<var>` tags of a given `<metatask>` must contain the same number of values. The number of values in the `<var>` tags determines how many tasks are represented by the `<metatask>`. When Rocoto parses the XML, it expands `<metatask>` tags into the full set of tasks which they represent. This is done by iterating over the list of values specified in the `<var>` tags and creating one instance of the contents of the `<metatask>` for each value. For example, the `<metatask>` above will automatically be expanded to the following XML:
+The lines above define a `<metatask>` that contains two metatask `<var>` tags and one `<task>` tag. Every `<metatask>` must contain at least one `<var>` tag. The `<var>` tags are used to define variables that can be referenced in the rest of the `<metatask>` using the #varname# syntax. In the example above, two metatask variables, var1 and var2, are defined. Each `<var>` tag contains a list of values, separated by spaces. All the `<var>` tags of a given `<metatask>` must contain the same number of values. The number of values in the `<var>` tags determines how many tasks are represented by the `<metatask>`. When Rocoto parses the XML, it expands `<metatask>` tags into the full set of tasks which they represent. This is done by iterating over the list of values specified in the `<var>` tags and creating one instance of the contents of the `<metatask>` for each value. For example, the `<metatask>` above will automatically be expanded to the following XML:
 
       <workflow>
  
@@ -907,11 +907,11 @@ The above would create tasks for each possible pair of values in the member and 
 
 The name attribute (version 1.1 and higher)
 
-The name attribute is optional and can be used to assign a name to a `<metatask>`. The name can then be referenced in `<metataskdep>` tags to declare dependencies on the entire contents of a `<metatask>`. All <metatask> name attributes must be unique.
+The name attribute is optional and can be used to assign a name to a `<metatask>`. The name can then be referenced in `<metataskdep>` tags to declare dependencies on the entire contents of a `<metatask>`. All `<metatask>` name attributes must be unique.
 
 ### The mode attribute (version 1.1 and higher)
 
-The mode attribute is optional and is used to tell Rocoto if the contents of the `<metatask>` tag are to be run in parallel or in sequential order. The mode may either be "serial" or "parallel". The default mode is "parallel". If the mode is "serial" the `<metatask>` tag's immediate children will be run in sequential order. The task dependencies required to accomplish execution in sequential order will be inserted automatically. If a `<metatask>` contains another `<metatask>`, the contents of the enclosed <metatask> will not be serialized unless its mode attribute is also set to "serial".
+The mode attribute is optional and is used to tell Rocoto if the contents of the `<metatask>` tag are to be run in parallel or in sequential order. The mode may either be "serial" or "parallel". The default mode is "parallel". If the mode is "serial" the `<metatask>` tag's immediate children will be run in sequential order. The task dependencies required to accomplish execution in sequential order will be inserted automatically. If a `<metatask>` contains another `<metatask>`, the contents of the enclosed `<metatask>` will not be serialized unless its mode attribute is also set to "serial".
 
 Consider the following example, which is a slight variation of the example above, that illustrates the use of the name and mode attributes
 
@@ -951,4 +951,4 @@ Consider the following example, which is a slight variation of the example above
  
       </task>
 
-The above shows a `<metatask>` named "posts" which contains all the post-processing tasks for all members of an ensemble. Inside "posts" is an unnamed `<metatask>` that contains the post tasks for each forecast lead time for a given ensemble member. The "mode" of the inner `<metatask>` is set to "serial", meaning that its contents must be run sequentially instead of in parallel. The "mode" of the "posts" metatask was not specified, so its contents can run in parallel. What the above means is that, for a given ensemble member, the post tasks can not run at the same time and must run one after the other, in order of forecast lead time. However, since there is no dependency between the post tasks of different ensemble members, the sequence of post tasks for a given member can run in parallel with the sequence of post tasks of any other member. Finally, at the bottom is a task with a `<metataskdep>` dependency. The <metataskdep> tag declares that the hurricane_track_plots task can not run until all tasks contained in the "posts" `<metatask>` are completed successfully (i.e. all posts for all forecast lead time for all ensemble members are done successfully).
+The above shows a `<metatask>` named "posts" which contains all the post-processing tasks for all members of an ensemble. Inside "posts" is an unnamed `<metatask>` that contains the post tasks for each forecast lead time for a given ensemble member. The "mode" of the inner `<metatask>` is set to "serial", meaning that its contents must be run sequentially instead of in parallel. The "mode" of the "posts" metatask was not specified, so its contents can run in parallel. What the above means is that, for a given ensemble member, the post tasks can not run at the same time and must run one after the other, in order of forecast lead time. However, since there is no dependency between the post tasks of different ensemble members, the sequence of post tasks for a given member can run in parallel with the sequence of post tasks of any other member. Finally, at the bottom is a task with a `<metataskdep>` dependency. The `<metataskdep>` tag declares that the hurricane_track_plots task can not run until all tasks contained in the "posts" `<metatask>` are completed successfully (i.e. all posts for all forecast lead time for all ensemble members are done successfully).

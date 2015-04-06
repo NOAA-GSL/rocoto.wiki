@@ -276,7 +276,7 @@ Both of the above specify the hour that is 9 hours previous to the current cycle
 
 The `<cycledef>` tag defines the set of cycles the workflow is to be run on. You can have as many `<cycledef>` tags as you want. In some cases, it may be necessary to use multiple `<cycle>` tags to represent the set of cycles desired. Rocoto uses the union of all sets of cycles specified by the `<cycledef>` tags to create the overall cycle pool. If there is overlap between definitions, it will not cause cycles to be run twice. There are two ways to specifies cycles. You may mix and match the two different ways to specify cycles as needed.
 
-The start, stop, step method
+### The start, stop, step method
 
 The first method for specifying cycles is to specify a start cycle, an end cycle, and an increment. The format of the start and stop cycles is yyyymmddhhmm. The format of the increment is dd:hh:mm:ss.
 
@@ -292,7 +292,7 @@ For example,
 
 The `<cycledef>` tag in the example above specifies all 00Z, 06Z, 12Z, and 18Z cycles beginning with January 1, 2011 00:00:00 and ending with December 31, 2011 18:00:00.
 
-The crontab-like method
+### The crontab-like method
 
 The second method for specifying cycles is to use a crontab-like format to represent groups of cycles. There are six fields that must be defined: minute, hour, day, month, year, and weekday. Each field can be a single value, a range of values, a comma separated list of values, etc.
 

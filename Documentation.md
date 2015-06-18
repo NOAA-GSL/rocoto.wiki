@@ -81,6 +81,18 @@ Rocoto provides a tool, rocotoboot, that can be used to force a task to be submi
 
 The -w and -d options identify which workflow run you want to query. The -c option identifies the cycle to query. The -t option identifies the task to query. All options are required. The -c and -t options can not be a list.
 
+## Rerunning several tasks in the workflow
+
+The rocotorewind command tells Rocoto to "undo" the effect of having run some jobs, and mark those jobs as not having run.  This way, the next execution of rocotorun will try to rerun these jobs once their dependencies are met again.
+
+    rocotorewind -w /path/to/workflow/xml/file -d /path/to/workflow/database/file -c YYYYMMDDHHMM -t taskname
+
+Several dates and task names may be specified in the same command by adding more -c and -t options.  However, lists are not allowed.
+
+    rocotorewind -w /path/to/workflow/xml/file -d /path/to/workflow/database/file -c 201508311845 -c 201508311830 -t post_processor -t output -t archive
+
+In the above example, the post_processor, output and archive jobs will all be rewound for the 201508311845 and 201508311830 cycles.  The <rewind> blocks for those tasks will be executed for both cycles, if a <rewind> block exists.
+
 # Rocoto XML Language
 
 Rocoto uses a very simple XML language to define workflows. It is specifically targeted for weather and climate simulations, and is not intended to be a catch-all for any type of simulation research. Therefore, it may not be amenable to certain types of research.
@@ -778,6 +790,43 @@ Time dependencies are defined with the `<timedep>` tag. The value between the st
 
       <timedep><cyclestr offset="&DEADLINE;">@Y@m@d@H@M@S</cyclestr></timedep>
 
+## The `<sh>` and `<rb>` tags (version 1.2 or newer)
+
+Rocoto can run a shell or inline Ruby command as a dependency check.  Shell example:
+
+      <sh>grep OCEAN_COUPLED=YES<cyclestr offset="&DEADLINE;">/home/me/ocean-init-@Y@m@d@H@M@S-success.fix</cyclestr></sh>
+
+If the shell command can be run, and exits with status 0, the dependency is met.  If it cannot be run, exits due to a signal or exits with non-zero status, then the dependency is unmet.
+
+Dependencies can also be inline Ruby code blocks, which are executed in a logical context.  The block return (true or false) is the dependency result:
+
+      <rb>
+        f=File.open("/home/hurrun/input-count","r")
+        a=f.gets.to_i
+        f.close
+        a&lt;15
+      </rb>
+
+Note that XML special characters have to be replaced with entities.
+
+The code in an `<rb>` or `sh` block has additional variables available to it, to query information about the task:
+
+      ymd Eight digit date: 20150831
+      ymdh Ten digit date and time: 2015083118
+      ymdhm Twelve digit date and time: 201508311830
+      ydmhms Fourteen digit date and time: 20150831183000
+      hms Time: 183000
+      century First two digits of the year: 20
+      year The year: 2015
+      month The month: 08
+      hour The hour: 18
+      minute The minute: 30
+      second The second: 00
+      doy Day of year: 243
+      cycle The cycle time object (<rb> only)
+      taskname The name of the task.
+      env Task environment variables.
+
 ## The boolean operator tags
 
 There are several boolean operators that may be used to compose boolean expressions of dependencies. The operators and the operands (`<taskdep>`, `<datadep>`, `<timedep>`) can be combined without limit. The following lists the functions of the operators:
@@ -811,6 +860,20 @@ The example below illustrates how a complex dependency can be created. The examp
            </or> 
         </and> 
       </dependency>
+
+## The `<rewind>` tag
+
+When the rocotorewind command is run, it runs `<sh>` and `<rb>` commands inside a `<rewind>` tag for each task that is rewound:
+
+      <task name="launch">
+        ... more stuff ...
+        <rewind>
+          <sh>&USHhwrf;/hwrf_scrub.py '<cyclestr>&COMhwrf;</cyclestr>' '<cyclestr>&WORKhwrf;</cyclestr>'</sh>
+          <sh>echo "rewinding launch job" | mail $USER@localhost</sh>
+        </rewind>
+      </task>
+
+The return status of all commands is ignored.  See the section on <sh> and <rb> tags for more information.
 
 ## The `<hangdependency>` tag
 

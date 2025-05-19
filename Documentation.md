@@ -382,7 +382,7 @@ Every `<task>` tag must contain a `<command>` tag. This is the command that carr
 
       </task >
 
-## The <account> tag
+## The `<account>` tag
 
 Every `<task>` tag should contain a `<account>` tag. However, it is optional to allow for situations where a default may be used. This defines the batch system account/project that Rocoto will use when submitting the task to the batch system for execution. This is usually not the same thing as the user's login name.
 
